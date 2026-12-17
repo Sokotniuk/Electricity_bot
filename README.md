@@ -57,6 +57,21 @@ operator sources (API / site / picture / channel) ──► ua_outages ──►
 Some operators' sites answer only connections from Ukraine: run the bot on a server there for
 those regions.
 
+## Deploy to a server
+
+Any Ubuntu/Debian server works, for example Oracle Cloud's free *Always Free* VM. Over SSH:
+
+```
+curl -fsSL https://raw.githubusercontent.com/Sokotniuk/Electricity_bot/main/deploy/setup.sh | bash
+nano ~/Electricity_bot/.env          # BOT_TOKEN, ADMIN_ID, LLM_API_KEY
+sudo systemctl start electricity-bot
+journalctl -u electricity-bot -f     # logs
+```
+
+The bot runs as a systemd service and restarts by itself after a crash or a reboot. Run the
+same `curl … | bash` line again to update. Only one copy of the bot may run with one token:
+stop it everywhere else first.
+
 ## Tests
 
 ```
