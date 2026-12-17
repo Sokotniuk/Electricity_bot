@@ -1,0 +1,5 @@
+# Python 3.13+
+ukraine-energy-monitor @ https://github.com/fastiuk/ukraine-energy-monitor/archive/refs/tags/v0.7.3.tar.gz
+pyTelegramBotAPI>=4.14
+python-dotenv>=1.0
+openai>=1.40
